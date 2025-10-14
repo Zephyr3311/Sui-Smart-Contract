@@ -77,8 +77,10 @@ public fun initialize_config_for_testing(
         );
 
         let current_sqrt_price_x64 = price_mul_100_human_to_sqrt_x64<SUI, USDC>(3_50);
+        let swap_fee_bps = 0;
         let pool = mock_dex::create_mock_dex_pool<SUI, USDC>(
             current_sqrt_price_x64,
+            swap_fee_bps,
             scenario.ctx(),
         );
 
